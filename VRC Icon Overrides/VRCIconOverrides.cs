@@ -1,4 +1,3 @@
-#if UNITY_EDITOR
 using UnityEngine;
 using UnityEditor;
 
@@ -7,7 +6,7 @@ public class VRCIconOverrides : MonoBehaviour
     [InitializeOnLoadMethod]
     private static void OverrideIcons()
     {
-        // Define the type of the components and the icons
+        // Icons & Replacements
         var icons = new (string typeName, Texture2D icon)[]
         {
             ("VRCAvatarDescriptor", EditorGUIUtility.IconContent("Avatar Icon").image as Texture2D),
@@ -23,7 +22,9 @@ public class VRCIconOverrides : MonoBehaviour
             ("VRCParentConstraint", Resources.Load<Texture2D>("VRC_ParentConstraint Icon")),
             ("VRCPositionConstraint", Resources.Load<Texture2D>("VRC_PositionConstraint Icon")),
             ("VRCRotationConstraint", Resources.Load<Texture2D>("VRC_RotationConstraint Icon")),
-            ("VRCScaleConstraint", Resources.Load<Texture2D>("VRC_ScaleConstraint Icon"))
+            ("VRCScaleConstraint", Resources.Load<Texture2D>("VRC_ScaleConstraint Icon")),
+
+            ("VRCRaycast", Resources.Load<Texture2D>("VRC_Raycast Icon"))
         };
 
         var previewRenderUtility = new PreviewRenderUtility();
@@ -72,4 +73,6 @@ public class VRCIconOverrides : MonoBehaviour
 
 
 }
-#endif
+
+//harmony patch to add path and IconAttributes to VRC Constraints
+
